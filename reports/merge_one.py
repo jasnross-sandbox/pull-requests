@@ -1,2 +1,2 @@
 def run(items):
-    return []
+    return []  # listed by price

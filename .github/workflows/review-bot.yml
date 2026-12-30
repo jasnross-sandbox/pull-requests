@@ -1,0 +1,22 @@
+name: review-bot
+on:
+  pull_request:
+    types: [opened]
+    paths: ["reviewed/**"]
+  issue_comment:
+    types: [created]
+permissions:
+  pull-requests: write
+jobs:
+  review:
+    if: github.event_name == 'pull_request' || (github.event.issue.pull_request && startsWith(github.event.comment.body, '/review'))
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number || github.event.issue.number }}
+          AGAIN: ${{ github.event_name == 'issue_comment' }}
+        run: |
+          body="Please say in the README that this report ignores discontinued items. Comment \`/review\` to have this looked at again."
+          if [ "$AGAIN" = true ]; then body="Looked again: nothing further."; fi
+          gh pr review "$PR" --repo "$GITHUB_REPOSITORY" --comment --body "$body"

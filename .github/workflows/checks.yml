@@ -1,0 +1,12 @@
+name: checks
+on:
+  pull_request:
+  merge_group:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Long in a merge queue, so a test has time to take a pull request out of it.
+      - run: sleep ${{ github.event_name == 'merge_group' && 900 || 60 }}
+      - run: python3 -m unittest

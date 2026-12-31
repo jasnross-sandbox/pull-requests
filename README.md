@@ -1,3 +1,7 @@
 # pull-requests
 
 Changed on main.
+
+## Reports
+
+Reports live in `reports/`. `low_292f68` lists the items with fewer than 5 units in stock.

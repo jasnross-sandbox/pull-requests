@@ -15,3 +15,5 @@ Run `python3 -m unittest` to check every report.
 The low report lists what has to be ordered.
 
 The newest report is `low_78f560`.
+
+Run `python3 -m unittest` to check every report.

@@ -8,4 +8,6 @@ Reports live in `reports/`. `low_292f68` lists the items with fewer than 5 units
 
 The low report lists what has to be ordered.
 
+The newest report is `low_dbbdcc`.
+
 Run `python3 -m unittest` to check every report.

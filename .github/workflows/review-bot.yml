@@ -17,6 +17,6 @@ jobs:
           PR: ${{ github.event.pull_request.number || github.event.issue.number }}
           AGAIN: ${{ github.event_name == 'issue_comment' }}
         run: |
-          body="Please say in the README that this report ignores discontinued items. Comment \`/review\` to have this looked at again."
+          body="Please say in the README which items this report lists. Comment \`/review\` to have this looked at again."
           if [ "$AGAIN" = true ]; then body="Looked again: nothing further."; fi
           gh pr review "$PR" --repo "$GITHUB_REPOSITORY" --comment --body "$body"

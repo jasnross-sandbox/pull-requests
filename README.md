@@ -8,6 +8,8 @@ Reports live in `reports/`. `low_292f68` lists the items with fewer than 5 units
 
 `low_1de2d2` lists the items with fewer than 5 units in stock.
 
+`low_4e73a0` lists the items with fewer than 5 units in stock.
+
 The low report lists what has to be ordered.
 
 The newest report is `low_dbbdcc`.

@@ -31,3 +31,5 @@ The newest report is `low_1cd9e2`.
 Run `python3 -m unittest` to check every report.
 
 The newest report is `low_713a58`.
+
+Run `python3 -m unittest` to check every report.
